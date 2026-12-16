@@ -16,7 +16,7 @@ services:
       OIDC_DB_URI: stateless://:STATE-ENCRYPTION-KEY@localhost
       SIRET_MAP: |
         {
-          "12345678901234": "https://discovery.renater.fr/test/"
+          "https://test-idp.federation.renater.fr/idp/shibboleth": "13002526500013"
         }
       CLIENT_DB_JSON: |
         {
@@ -72,13 +72,9 @@ services:
     environment:
       OIDC_ROOT_URL: https://oidc-test-client.traefik.me
       OIDC_PROVIDER: https://satosa.traefik.me
-      #OIDC_PROVIDER: https://oidc2fer.127.0.0.1.nip.io
-      #OIDC_PROVIDER: https://oidc2fer-staging.beta.numerique.gouv.fr
       OIDC_CLIENT_ID: oidc-test-client
       OIDC_CLIENT_SECRET: oidc-test-secret
       OIDC_SCOPES: openid,uid,given_name,usual_name,email,siret
-    extra_hosts:
-      - "oidc2fer.127.0.0.1.nip.io:host-gateway"
 
   nginx:
     image: nginx:1.25

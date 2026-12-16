@@ -36,7 +36,7 @@ def oidc_to_renater(
     expected_given_name="Georges",
     expected_usual_name="Grospieds",
 ):
-    page.goto("https://oidc-test-client.127.0.0.1.nip.io")
+    page.goto("https://oidc-test-client.traefik.me")
     renater_wayf(page)
     renater_test_idp(page, login=login)
 
@@ -85,7 +85,7 @@ def test_benchmark_userinfo(browser: Browser):
     def make_request():
         return urllib.request.urlopen(
             urllib.request.Request(
-                "https://oidc2fer.127.0.0.1.nip.io/OIDC/userinfo",
+                "https://satosa.traefik.me/OIDC/userinfo",
                 headers={"Authorization": f"Bearer {access_token}"},
             )
         )
@@ -110,7 +110,7 @@ def test_benchmark_userinfo(browser: Browser):
     "TEST_E2E" not in os.environ, reason="Depends on app running locally"
 )
 def test_oidc_to_renater_student_not_allowed(page: Page):
-    page.goto("https://oidc-test-client.127.0.0.1.nip.io")
+    page.goto("https://oidc-test-client.traefik.me")
     renater_wayf(page)
     renater_test_idp(page, login="etudiant1")
 
@@ -185,5 +185,5 @@ def test_pro_connect_to_renater_student_not_allowed(page: Page):
     "TEST_E2E" not in os.environ, reason="Depends on app running locally"
 )
 def test_serve_static_assets(page: Page):
-    page.goto("https://oidc2fer.127.0.0.1.nip.io/images/logo.svg")
+    page.goto("https://satosa.traefik.me/images/logo.svg")
     expect(page.locator("svg")).to_be_visible()
