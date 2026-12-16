@@ -5,7 +5,7 @@
 Ce premier schéma donne un aperçu des échanges entre :
 * un Fournisseur de Service ProConnecté (ex. https://pad.numerique.gouv.fr) ;
 * le service ProConnect (hébergé sur `https://auth.agentconnect.gouv.fr`) ;
-* la passerelle `OIDC2FER` (hébergé sur `https://renater.agentconnect.gouv.fr`) ;
+* la passerelle `OIDC2FER` (hébergé sur `https://renater.proconnect.gouv.fr`) ;
 * le service de _discovery_ ou _Where Are You From (WAYF)_ RENATER qui permet à l'utilisateur de choisir son établissement de rattachement, hébergé sur https://discovery.renater.fr/agentconnect/ ;
 * le serveur d'identité SAML de l'établissement sélectionné (par exemple, https://cas.inria.fr).
 
